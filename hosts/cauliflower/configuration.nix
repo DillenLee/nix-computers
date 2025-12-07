@@ -10,6 +10,7 @@
       ./hardware-configuration.nix
 			./network.nix
 			./qbit.nix
+			./ftb.nix
     ];
 
   # Bootloader.
@@ -39,7 +40,8 @@
 
 	networking.firewall.checkReversePath = false; 
 	networking.wireguard.enable = true;
-	# networking.firewall.allowedUDPPorts = [ 3390 3389 51820 8920 9091];
+	networking.firewall.allowedUDPPorts = [ 3390 51820 25565 ];
+	networking.firewall.allowedTCPPorts = [ 25565 ];
 	networking.firewall.enable = true;
 
   # Set your time zone.
@@ -68,7 +70,7 @@
 
   # Enable tailscale
   services.tailscale = {
-	  enable = true;
+	  enable = false;
   };
 
   services.xserver = {
@@ -102,6 +104,8 @@
     jellyfin-web
     jellyfin-ffmpeg
 		libnatpmp
+		iptables
+		steam-run
 		nixos-firewall-tool
   ];
 
@@ -125,7 +129,7 @@
 	# Enable jellyfin
 	services.jellyfin = {
 		enable = true;
-		# openFirewall = true;
+		openFirewall = true;
 		user = "spielberg";
 		configDir = "/home/spielberg/jellyfin";
 	};
