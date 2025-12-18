@@ -46,6 +46,7 @@
 				user.name = "Dillen Lee";
 				};
 		};
+		tmux.enable = true;
   };
 
   # Let Home Manager install and manage itself.
