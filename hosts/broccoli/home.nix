@@ -12,7 +12,7 @@
   # sure to first check the Home Manager release notes.
   home.stateVersion = "24.05"; # Please read the comment before changing.
 
-  imports = [ ./nixvim ./sway ];
+  imports = [ ../../nixvim ./sway ];
 
   nixpkgs.config.allowUnfreePredicate = (_: true); home.packages = [
 		pkgs.cachix
@@ -38,6 +38,7 @@
 		pkgs.libreoffice
 		pkgs.brillo
 		pkgs.krita
+		pkgs.wxmaxima
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage plain files is through 'home.file'.
@@ -137,7 +138,7 @@
 			enable = true;
 		};
 		nextcloud-client = {
-			enable = true;
+			enable = false;
 			startInBackground = true;
 		};
 	};
