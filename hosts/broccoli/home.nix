@@ -12,23 +12,21 @@
   # sure to first check the Home Manager release notes.
   home.stateVersion = "24.05"; # Please read the comment before changing.
 
-  imports = [ ../../nixvim ./sway ];
+  imports = [ ../../nixvim ./sway ../../zed ];
 
   nixpkgs.config.allowUnfreePredicate = (_: true); home.packages = [
 		pkgs.cachix
     pkgs.obsidian
     pkgs.zotero
-    pkgs.neofetch
+    pkgs.fastfetch
 	  pkgs.inkscape
 	  pkgs.nerd-fonts.hack
 	  pkgs.nerd-fonts.iosevka
 	  pkgs.libertine
 	  pkgs.wl-clipboard
-	  pkgs.xfce.thunar
-	  pkgs.xfce.thunar-volman
+	  pkgs.thunar
+	  pkgs.thunar-volman
 	  pkgs.xarchiver
-		# pkgs.vscodium
-		pkgs.arc-theme
 		pkgs.papirus-icon-theme
 		pkgs.gnome-tweaks
 		pkgs.acpi
@@ -46,11 +44,26 @@
   };
 
   programs = {
-		firefox.enable = true;
+		firefox = {
+			enable = true;
+			configPath = "${config.xdg.configHome}/mozilla/firefox";
+			};
+
 		btop.enable = true;
+		zoxide = {
+			enable = true;
+			enableFishIntegration = true;
+		};
 		ripgrep.enable = true;
 		zathura.enable = true;
-		ranger.enable = true;
+		ranger = {
+			enable = true;
+			settings = {
+				preview_images = true;
+				preview_images_method = "kitty";
+			};
+		};
+		
 		wofi.enable = true;
 		swayimg.enable = true;
 		direnv = {
@@ -73,11 +86,28 @@
 			themeFile = "Doom_One";
 			shellIntegration.enableFishIntegration = true;
 		};
+
+		gnome-terminal = {
+			enable = true;
+			themeVariant = "dark";
+			profile."32e8afb7-ea20-4a8c-ae3e-1c20165c8601" = {
+				font = "Hack Nerd Font Mono 15";
+				visibleName = "dillen";
+				default = true;
+				};
+			};
+
 		git = {
 			enable = true;
 			lfs.enable = true;
-			userEmail = "dillen.lee20@imperial.ac.uk";
-			userName = "Dillen Lee";
+			signing.format = "openpgp";
+			settings = 
+				{
+					user = {
+						email = "dillen.lee20@imperial.ac.uk";
+						name = "Dillen Lee";
+					};
+				};
 		};
 		fuzzel = {
 			enable = true;
@@ -107,27 +137,7 @@
 		};
 		poetry.enable = true;
 		starship.enable = true;
-		# i3blocks = {
-		# 	enable = true;
-		# 	bars = {
-		# 		bottom = {
-		# 			date = {
-		# 				command = "date +%m-%d";  
-		# 				interval = 1;
-		# 			};
-		# 			time = lib.hm.dag.entryAfter [ "date" ] {
-		# 				command = "date +%X"; 
-		# 				interval=1;
-		# 			};
-		# 			battery = lib.hm.dag.entryAfter [ "date" ] {
-		# 				command = "bash ~/.config/i3blocks/battery.sh";
-		# 				interval = 1;
-		# 			};
-		# 		};
-		# 	};
-		# };
   };
-
 
 	wayland.windowManager.sway = {
 		enable = true;
@@ -136,6 +146,11 @@
 	services = {
 		dunst = {
 			enable = true;
+			settings = {
+				global = {
+					font = "Hack Nerd Font 12";
+				};
+			};
 		};
 		nextcloud-client = {
 			enable = false;
@@ -149,8 +164,23 @@
 
 
 	gtk = {
-		enable = true;
-		theme.name = "Arc-Dark";
+		gtk4 = {
+			enable = true;
+			theme = "Arc-Dark";
+			cursorTheme = {
+				name = "Arc-Dark";  	
+			};
+		};
+		gtk3 = {
+			enable = true;
+			theme = "Arc-Dark";
+		};
+		gtk2 = {
+			enable = true;
+			theme = "Arc-Dark";
+		};
+		theme.package = pkgs.arc-theme;
+
 	};
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;

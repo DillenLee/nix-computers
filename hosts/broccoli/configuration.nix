@@ -43,17 +43,34 @@
   };
 
   # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "gb";
-    variant = "";
-  };
+
+	services.xserver = {
+
+		enable = true;
+
+		windowManager.openbox.enable = true;
+		displayManager.lightdm.enable = true;
+
+		xkb = {
+			layout = "gb";
+			variant = "";
+		};
+
+	};
 
 	services.tailscale = {
 		enable = true;
 	};
 	
+	# recommended on nixos wiki
+	services.thermald.enable = true;
+  # services.power-profiles-daemon.enable = false;  
 	services.tlp = {
 		enable = true;
+		settings = {
+			STOP_CHARGE_THRESH_BAT0 = 80; 
+			START_CHARGE_THRESH_BAT0 = 70; 
+		};
 	};
 
 
@@ -64,7 +81,7 @@
   users.users.dillen = {
     isNormalUser = true;
     description = "Dillen";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "input" "dialout"];
     packages = with pkgs; [];
   };
 
@@ -72,6 +89,9 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+	
+	# Automatic garbage collection
+	nix.gc.automatic = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -111,16 +131,32 @@
 		};
 		gnome-disks.enable = true;
 		fish.enable = true;
+		steam.enable = true;
+		nix-ld.enable = true; # Useful for Zed
 	};
 
+	# Incomplete! mount common properly
+	# fileSystems."/common/" = {
+	# 		device = 
+	# };
 
 	
-	services.avahi = {
+  hardware.graphics = {
+		enable = true;
+		extraPackages = with pkgs; [
+			intel-media-driver
+		];
 	};
 
-  hardware.graphics.enable = true;
 
-	security.polkit.enable = true;
+	security = {
+		polkit.enable = true;
+
+		pam.services = {
+			greetd.enableGnomeKeyring = true;
+			login.enableGnomeKeyring = true;
+		};
+	};
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;

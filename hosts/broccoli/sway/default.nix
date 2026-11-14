@@ -14,7 +14,6 @@ wayland.windowManager.sway = {
 	exec swayidle -w \
 		timeout 600 'pkexec brillo -O && pkexec brillo -q -S 0 -u 5000000' \
 			 resume 'pkexec brillo -I' \
-		timeout 605 'brightnessctl -q s 0' \
 		timeout 660 'swaylock -f' \
 		timeout 1200 'playerctl -a pause && systemctl suspend' \
 		before-sleep 'swaylock -f && playerctl -a pause'
@@ -56,6 +55,9 @@ wayland.windowManager.sway = {
 			};
 			"type:keyboard" = {
 				xkb_options = "caps:escape";
+			};
+			"1386:890:Wacom_One_by_Wacom_S_Pen" = {
+				tool_mode = "pen relative";
 			};
 		};
 		
@@ -99,8 +101,8 @@ wayland.windowManager.sway = {
 		
 		bars = [{
 			fonts = {
-				names = ["Nerd"];
-				style = "italic";
+				names = ["Hack Nerd Font"];
+				style = "regular";
 				size  = 15.0;
 			};
 			colors = {
@@ -110,12 +112,15 @@ wayland.windowManager.sway = {
 			statusCommand = "i3blocks -c ~/.config/i3blocks/bottom";
 
 		}];
+	
+		defaultWorkspace = "workspace number 1";
 
 	};
 };
 imports = [
 	./i3blocks.nix
 	./swaylock.nix
+	./monitors.nix
 ];
 }
 
