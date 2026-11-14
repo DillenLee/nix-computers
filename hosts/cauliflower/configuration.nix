@@ -10,7 +10,7 @@
       ./hardware-configuration.nix
 			./network.nix
 			./qbit.nix
-			./ftb.nix
+			# ./ftb.nix
     ];
 
   # Bootloader.
