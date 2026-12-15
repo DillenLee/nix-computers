@@ -11,10 +11,12 @@
 					"eDP-1"
 					"VG245"
 					"HP E24 G5"
+					"LA2405"
 				];
 				
 				ORDER = [
 					"eDP-1"
+					"LA2405"
 					"Dell U2713HM"
 					"HP P27h G4"
 					"VG245"

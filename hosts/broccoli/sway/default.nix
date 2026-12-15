@@ -10,6 +10,7 @@ in {
 wayland.windowManager.sway = {
 	enable = true;
 	checkConfig = false;
+	extraOptions = [ "--unsupported-gpu" ];
 	extraConfig = ''
 	exec swayidle -w \
 		timeout 600 'pkexec brillo -O && pkexec brillo -q -S 0 -u 5000000' \
