@@ -87,6 +87,10 @@
 			shellIntegration.enableFishIntegration = true;
 		};
 
+		claude-code = {
+			enable = true;
+			};
+
 		gnome-terminal = {
 			enable = true;
 			themeVariant = "dark";
