@@ -15,17 +15,34 @@
 
 	networking.wg-quick.interfaces = {
 		wg0 = {
-			address = [ "10.34.223.186/16" ];
-			dns = [ "10.35.53.1" ];
-			privateKeyFile = "/home/dillen/wg-secret.key";
+			address = [ "10.2.0.2/32" ];
+			dns = [ "10.2.0.1" ];
+			listenPort = 3390;
+			privateKeyFile = "/home/dillen/wg-proton.key";
 
 			peers = [{
-				publicKey = "W31EZNwNi1bhP+Y1L+8QU6Q5snHFJWg+neN7J7934wQ=";
-				allowedIPs = [ "0.0.0.0/0" ];
-				endpoint = "ch-zur.pvdata.host:3389";
+				publicKey = "4H0WxTs+esuKZMAo9Mshe1Z2fCnqDbvL6gsISC4nCHM=";
+				allowedIPs = ["0.0.0.0/0" "::/0"];
+				endpoint = "89.222.96.216:51820";
 				}];
 		};
 	};
+
+	# systemd.services.natpmp-refresh = {
+	# 	description = "Refresh NAT-PMP port mapping";
+	# 	serviceConfig.ExecStart = ''
+	# 		natpmpc -a 1 0 udp 60 -g 10.2.0.1
+	# 		natpmpc -a 1 0 tcp 60 -g 10.2.0.1
+	# 		'';
+	# };
+	#
+	# systemd.timers.natpmp-refresh = {
+	# 	wantedBy = [ "timers.target" ];
+	# 	timerConfig = {
+	# 		OnUnitActiveSec = "45s";
+	# 		AccuracySec = "1s";
+	# 	};
+	# };
 
 
 }

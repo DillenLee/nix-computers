@@ -17,6 +17,7 @@
   nixpkgs.config.allowUnfreePredicate = (_: true); home.packages = [
 	  pkgs.nerd-fonts.hack
 	  pkgs.nerd-fonts.iosevka
+		pkgs.steam-run
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage plain files is through 'home.file'.
@@ -45,6 +46,7 @@
 				user.name = "Dillen Lee";
 				};
 		};
+		tmux.enable = true;
   };
 
   # Let Home Manager install and manage itself.

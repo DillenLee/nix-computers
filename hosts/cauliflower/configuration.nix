@@ -9,6 +9,8 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
 			./network.nix
+			./qbit.nix
+			# ./ftb.nix
     ];
 
   # Bootloader.
@@ -34,10 +36,13 @@
 
 
   networking.networkmanager.enable = true;
+  # networking.networkmanager.plugins = [ pkgs.networkmanager-openvpn ];
 
 	networking.firewall.checkReversePath = false; 
 	networking.wireguard.enable = true;
-	networking.firewall.allowedUDPPorts = [ 3389 51820 8920];
+	networking.firewall.allowedUDPPorts = [ 3390 51820 25565 ];
+	networking.firewall.allowedTCPPorts = [ 25565 ];
+	networking.firewall.enable = true;
 
   # Set your time zone.
   time.timeZone = "Europe/London";
@@ -65,10 +70,14 @@
 
   # Enable tailscale
   services.tailscale = {
-	  enable = true;
+	  enable = false;
   };
 
-  services.xserver.enable = true;
+  services.xserver = {
+		enable = true;
+		desktopManager.budgie.enable = false;
+	};
+
 
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
@@ -94,6 +103,10 @@
     jellyfin
     jellyfin-web
     jellyfin-ffmpeg
+		libnatpmp
+		iptables
+		steam-run
+		nixos-firewall-tool
   ];
 
 
@@ -122,16 +135,20 @@
 	};
 
 	# Deluge
-	services.deluge = {
-		enable = true;
-		user = "spielberg";
-		web.enable = true;
-		web.openFirewall = true;
-		# declarative = true;
-		# config = {
-		# 	download_location = "/home/dillen/films";
-		# };
-	};
+	# services.deluge = {
+	# 	enable = true;
+	# 	user = "spielberg";
+	# 	web.enable = true;
+	# 	web.openFirewall = true;
+	# };
+
+	# services.transmission = {
+	# 	enable = true;
+	# 	user = "spielberg";
+	# 	webHome = pkgs.flood-for-transmission;
+	# 	package = pkgs.transmission_4;
+	# };
+
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
