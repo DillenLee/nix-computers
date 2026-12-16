@@ -38,15 +38,23 @@
 		pkgs.krita
 		pkgs.wxmaxima
   ];
+	
+  # This dirty hack is required for zotero to compile, it uses an out of date version of firefox so we need to override it.
+  # Hopefully they will fix this soon
+	nixpkgs.config.permittedInsecurePackages = [
+		"firefox-esr-140-bin-unwrapped-140.17.0esr"
+	];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage plain files is through 'home.file'.
   home.file = {
   };
 
+
   programs = {
 		firefox = {
 			enable = true;
 			configPath = "${config.xdg.configHome}/mozilla/firefox";
+			package = pkgs.firefox;
 			};
 
 		btop.enable = true;
